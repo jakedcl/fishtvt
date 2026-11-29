@@ -1,0 +1,53 @@
+name: Bench test / bug
+description: Something failed on the bench, or unexpected echo / power / Wi‑Fi behavior
+title: "[bench]: "
+labels: ["bench"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Capture what you tried so Jake, Tom, and Nick can reproduce or compare. Link [docs/build-plan.md](https://github.com/jakedcl/fishtvt/blob/main/docs/build-plan.md) phase if relevant.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Uno + OpenEcho shield
+        - MT3608 / VDRV power
+        - Transducer / wiring
+        - Neumi viewer (Python / web)
+        - ESP32-S3 (future)
+        - Battery / charging
+        - Puck / mechanical
+        - Repo / docs
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Hardware, firmware commit or settings, supply voltage, environment (air / tub / lake)
+      placeholder: e.g. Shield v002, J4 XT30–VDRV, MT3608 at 18 V, bucket 40 cm depth
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots, meter readings
+      description: Paste serial output, viewer screenshot paths, or multimeter values
+  - type: textarea
+    id: next
+    attributes:
+      label: What you tried next (if anything)
