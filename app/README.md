@@ -8,6 +8,10 @@ Use Neumi's tools from [open_echo](https://github.com/Neumi/open_echo): `echo_in
 
 Planned: phone page served by the ESP32 at `http://192.168.4.1` — waterfall, depth, record/replay. Product notes in [docs/future-ideas.md](../docs/future-ideas.md) and build plan §8.
 
+## Tools
+
+- [sonar_check.py](sonar_check.py) — headless capture/check over USB. It decodes frames, checks checksums, and prints ringdown, noise floor and peaks. It can save and compare captures (e.g., air vs. water). Run it with the open_echo Python 3.11 venv: `python sonar_check.py --seconds 5 --save air.npy`, then `--compare air.npy water.npy`. Close the OpenEcho viewer first.
+
 ## Status
 
-Empty — add packages or subfolders when you start the fishtvt-specific UI.
+No fishtvt UI yet; only the check tool above.

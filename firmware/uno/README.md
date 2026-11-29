@@ -36,4 +36,4 @@ For the reproducible Mac setup and viewer commands, see [NICK.md](../../NICK.md)
 
 ## Status
 
-The 200 kHz settings are now tracked. A compile completed on Nick's Mac with the upstream Uno sketch. The compiler reported 2,007/2,048 bytes of SRAM used; the 12 V and transducer tests remain outstanding.
+The 200 kHz settings are tracked. A compile completed on Nick's Mac. On 2026-11-29 shield #1 was flashed from Jake's Mac with `arduino-cli compile --fqbn arduino:avr:uno .` then `arduino-cli upload -p /dev/cu.usbmodem114101 --fqbn arduino:avr:uno .` (2,007/2,048 bytes SRAM). It passed 12 V and a first functional ping; see [docs/build-log/2026-11-29-jake.md](../../docs/build-log/2026-11-29-jake.md).
