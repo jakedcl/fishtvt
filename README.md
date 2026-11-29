@@ -2,7 +2,7 @@
 
 A DIY sonar fishing bobber built by Jake, Tom, and Nick — OpenEcho TUSS4470, 200 kHz transducer, Arduino Uno bring-up, then ESP32-S3 over Wi‑Fi to a Mac or phone.
 
-Current status: see [docs/STATUS.md](docs/STATUS.md). Apple Silicon Mac setup: [docs/setup-mac.md](docs/setup-mac.md). AI agents: read AGENTS.md first.
+Current status: see [docs/STATUS.md](docs/STATUS.md). Apple Silicon Mac setup: [docs/setup-mac.md](docs/setup-mac.md); Nick's personal notes: [NICK.md](NICK.md). AI agents: read AGENTS.md first.
 
 This repo holds project docs, firmware, apps, and hardware notes. If chat threads and memories were gone, **README + [docs/](docs/)** should be enough to pick the work back up.
 
@@ -14,7 +14,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 
 - Three OpenEcho shields and one transducer. **Shield #1:** 12 V, 200 kHz flash, transducer, viewer streaming — end-to-end OK; needs **≥ 1 m** water for range. **Shield #2 (Nick):** firmware + viewer on USB; 12 V/transducer ping next.
 - Tracked 200 kHz config: [firmware/uno/settings.h](firmware/uno/settings.h) (`FILTER_FREQUENCY_REGISTER 0x1E`).
-- The OpenEcho desktop viewer needs Python 3.11 on Apple Silicon Macs — see [docs/setup-mac.md](docs/setup-mac.md).
+- The OpenEcho desktop viewer needs Python 3.11 on Apple Silicon Macs — see [docs/setup-mac.md](docs/setup-mac.md) and [NICK.md](NICK.md).
 - Battery, charging, puck, and app work are still ahead. The recommended power chain is now the Pololu S7V8F3 (3.3 V), not the original S13V10F5 (5 V).
 - Repo layout: `docs/`, `firmware/uno`, `firmware/esp32s3`, `app/`, `hardware/`. Firmware and app code start here; Neumi's upstream lives at [github.com/Neumi/open_echo](https://github.com/Neumi/open_echo) (not vendored in this repo).
 - ChatGPT threads were never pasted in, so anything that lived only there is not in this knowledge base.
@@ -34,6 +34,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 | [docs/future-ideas.md](docs/future-ideas.md) | Later features, not in the v1 plan |
 | [docs/links.md](docs/links.md) | Every known link |
 | [docs/setup-mac.md](docs/setup-mac.md) | Arduino IDE, firmware, and Python 3.11 viewer on Apple Silicon Mac |
+| [NICK.md](NICK.md) | Nick's reproducible Arduino IDE, OpenEcho firmware, and Python 3.11 viewer setup |
 
 ## Reproduce the Uno + OpenEcho development setup
 
@@ -43,7 +44,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 4. Verify and upload the sketch to an Arduino Uno over USB only for the first test.
 5. Use Python **3.11** to create a virtual environment and install `TUSS4470_shield_002/requirements.txt` before running `echo_interface.py`.
 
-See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta, and SRAM notes.
+See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta, and SRAM notes; see [NICK.md](NICK.md) for Nick's machine-specific steps.
 
 ## Repo layout
 
@@ -55,4 +56,5 @@ See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta
 | [app/](app/) | Phone / desktop viewer and fishtvt-specific app code |
 | [hardware/](hardware/) | Puck CAD, wiring photos, measurements |
 | [docs/setup-mac.md](docs/setup-mac.md) | Mac bench setup (Arduino + viewer) |
+| [NICK.md](NICK.md) | Nick's local development and recovery guide |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How the three of you work in git |

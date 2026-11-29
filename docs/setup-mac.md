@@ -2,6 +2,8 @@
 
 Quick reference for Jake (M3), Nick (M5), or any Apple Silicon Mac bringing up the OpenEcho TUSS4470 shield over USB.
 
+Nick's personal setup notes: [NICK.md](../NICK.md).
+
 ## Repositories
 
 - Team: [jakedcl/fishtvt](https://github.com/jakedcl/fishtvt) — tracked [firmware/uno/settings.h](../firmware/uno/settings.h) (200 kHz bobber config).
