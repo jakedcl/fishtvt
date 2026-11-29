@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-28, evening (America/New_York)
+Last updated: 2026-11-29 (America/New_York)
 
 Living snapshot. If a chat and this file disagree, this file wins. Update it in the same change as any work.
 
@@ -10,7 +10,7 @@ DIY sonar fishing bobber (fishtvt). OpenEcho TUSS4470 shield + 200 kHz transduce
 
 ## Phase
 
-Phase 1 — assemble shield. In progress. First team meetup with all parts was 2026-11-28 (Jake, Tom, Nick).
+Phase 2 — USB firmware and desktop-viewer bring-up. Hardware assembly is complete on shields #1 and #2; staged 12 V and transducer tests are still outstanding.
 
 ## What is true right now
 
@@ -49,7 +49,28 @@ Notes:
 
 ### Shield #2 (Nick)
 
-Soldering in progress, using the same steps as shield #1. No tests logged yet.
+Done/reported:
+
+- Uno stacking headers and J2 screw terminal installed.
+- cFLT and cINN jumpers set to 200 kHz; J4 set to VDRV–VIN.
+- Stacked on an Elegoo Uno for USB-only work.
+- Upstream OpenEcho Uno sketch compiled on Nick's Apple Silicon Mac.
+- Fishtvt's exact 200 kHz [settings.h](../firmware/uno/settings.h) is now tracked.
+- Python viewer setup was diagnosed: Python 3.15 installed an incompatible old theme package; Python 3.11 is required. Reproduction steps are in [../NICK.md](../NICK.md).
+- OpenEcho connected to `/dev/cu.usbmodem14101` and displayed a continuously updating 1,800-sample waterfall over USB. With no powered transducer, the random speckle and jumping depth are expected noise, not a distance measurement.
+
+Important correction:
+
+- Nick's working copy briefly had `FILTER_FREQUENCY_REGISTER 0x10` active (100 kHz). It was corrected to `0x1E` (200 kHz). Any firmware uploaded before that correction must be rebuilt and re-uploaded.
+
+Not yet recorded as passed:
+
+- Confirmation that the corrected `0x1E` firmware was re-uploaded after the earlier 100 kHz build
+- 12 V barrel test
+- Transducer wiring
+- First ping
+
+Session log: [build-log/2026-11-29-nick.md](build-log/2026-11-29-nick.md)
 
 ### Shield #3
 
@@ -57,10 +78,10 @@ Not started.
 
 ## Next
 
-1. Flash Uno firmware with 200 kHz settings over USB only (Arduino IDE or arduino-cli).
-2. 12 V barrel test. Leave the J4 cap on VDRV–VIN. Leave XT30 unplugged. Never put the J4 cap on the left pair while a barrel plug is in.
-3. Wire the transducer. Brown/blue pin mapping is **unverified** — swap if the picture is noisy. Never connect the bare shield wire to board ground (twist it onto blue, or leave it floating). Check continuity first to see if the bare wire is already tied to a lead.
-4. Nick finishes shield #2 with the same checks.
+1. Nick confirms the Uno was rebuilt and re-uploaded with the corrected 200 kHz `0x1E` filter setting.
+2. Run the 12 V barrel test. Leave the J4 cap on VDRV–VIN. Leave XT30 unplugged. Never put the J4 cap on the left pair while a barrel plug is in.
+3. Wire the transducer. Conductor mapping is **unverified**. Never connect the bare shield wire to board ground; insulate it until the cable construction is confirmed.
+4. Perform the first controlled water ping and log actual versus displayed distance.
 
 ## Open risks
 

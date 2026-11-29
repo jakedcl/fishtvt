@@ -6,11 +6,11 @@ Bench bring-up for **OpenEcho TUSS4470 shield v002** on an **Arduino Uno** (Eleg
 
 Clone and build from [Neumi/open_echo](https://github.com/Neumi/open_echo), path `TUSS4470_shield_002/arduino/TUSS4470_arduino/`. Their repo is open hardware / open-source sonar work by Neumi; read their README and any license or attribution notes before copying source into this tree.
 
-This folder will hold **fishtvt-specific** changes — mainly `settings.h` for **200 kHz** and bobber blind zone — tracked in git here instead of a fork of their whole repo.
+This folder holds **fishtvt-specific** changes — currently [settings.h](settings.h) for **200 kHz** and the bobber blind zone — tracked here instead of copying the whole upstream repository.
 
-## Target `settings.h` (from [docs/build-plan.md](../../docs/build-plan.md))
+## Tracked `settings.h`
 
-After cloning upstream, edit `settings.h` approximately as follows (see build plan §4 for full context):
+After cloning upstream, copy this folder's [settings.h](settings.h) beside `TUSS4470_arduino.ino`, replacing the upstream file. Its active configuration is:
 
 ```c
 #define DRIVE_FREQUENCY 200000
@@ -32,6 +32,8 @@ arduino-cli core update-index && arduino-cli core install arduino:avr
 
 Python viewer: **Python 3.11** only (3.12+ breaks Neumi's desktop app). See [docs/build-plan.md](../../docs/build-plan.md) §4.
 
+For the reproducible Mac setup and viewer commands, see [NICK.md](../../NICK.md).
+
 ## Status
 
-Placeholder — add the modified sketch or a submodule pointer once the first 200 kHz flash is checked in.
+The 200 kHz settings are now tracked. A compile completed on Nick's Mac with the upstream Uno sketch. The compiler reported 2,007/2,048 bytes of SRAM used; the 12 V and transducer tests remain outstanding.
