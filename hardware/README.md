@@ -1,5 +1,7 @@
 # hardware — puck, wiring, measurements
 
+**Workbench inventory** (Mega kit and related parts Jake has on hand): [inventory.md](inventory.md). Project-wide BOM: [docs/bill-of-materials.md](../docs/bill-of-materials.md).
+
 Mechanical and electrical artifacts for the sealed bobber:
 
 - **Puck / CAD** — enclosure sketches, print profiles (PETG/ASA), O-ring grooves
