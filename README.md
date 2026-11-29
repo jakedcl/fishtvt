@@ -2,7 +2,7 @@
 
 A DIY sonar fishing bobber built by Jake, Tom, and Nick — OpenEcho TUSS4470, 200 kHz transducer, Arduino Uno bring-up, then ESP32-S3 over Wi‑Fi to a Mac or phone.
 
-Current status: see [docs/STATUS.md](docs/STATUS.md). Nick's local Arduino/Python setup is in [NICK.md](NICK.md). AI agents: read AGENTS.md first.
+Current status: see [docs/STATUS.md](docs/STATUS.md). Apple Silicon Mac setup: [docs/setup-mac.md](docs/setup-mac.md). AI agents: read AGENTS.md first.
 
 This repo holds project docs, firmware, apps, and hardware notes. If chat threads and memories were gone, **README + [docs/](docs/)** should be enough to pick the work back up.
 
@@ -12,9 +12,9 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 
 ## Current snapshot (2026-11-29)
 
-- Hardware for the first Arduino Uno wired test is in hand, including 3 OpenEcho PCBs and 1 transducer. Shields #1 and #2 are assembled and configured for 200 kHz; the 12 V, transducer, and first-echo tests remain outstanding.
-- The exact 200 kHz Uno configuration is tracked at [firmware/uno/settings.h](firmware/uno/settings.h). Nick's upstream sketch has compiled; it must be rebuilt and uploaded after correcting the filter register from the accidental 100 kHz setting to `0x1E` for 200 kHz.
-- The OpenEcho desktop viewer uses a Python 3.11 virtual environment on Nick's Apple Silicon Mac. See [NICK.md](NICK.md) for a complete rebuild and launch guide.
+- Three OpenEcho shields and one transducer. **Shield #1:** 12 V, 200 kHz flash, transducer, viewer streaming — end-to-end OK; needs **≥ 1 m** water for range. **Shield #2 (Nick):** firmware + viewer on USB; 12 V/transducer ping next.
+- Tracked 200 kHz config: [firmware/uno/settings.h](firmware/uno/settings.h) (`FILTER_FREQUENCY_REGISTER 0x1E`).
+- The OpenEcho desktop viewer needs Python 3.11 on Apple Silicon Macs — see [docs/setup-mac.md](docs/setup-mac.md).
 - Battery, charging, puck, and app work are still ahead. The recommended power chain is now the Pololu S7V8F3 (3.3 V), not the original S13V10F5 (5 V).
 - Repo layout: `docs/`, `firmware/uno`, `firmware/esp32s3`, `app/`, `hardware/`. Firmware and app code start here; Neumi's upstream lives at [github.com/Neumi/open_echo](https://github.com/Neumi/open_echo) (not vendored in this repo).
 - ChatGPT threads were never pasted in, so anything that lived only there is not in this knowledge base.
@@ -33,7 +33,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 | [docs/open-questions.md](docs/open-questions.md) | Things to check by hand, and gaps only the team can fill |
 | [docs/future-ideas.md](docs/future-ideas.md) | Later features, not in the v1 plan |
 | [docs/links.md](docs/links.md) | Every known link |
-| [NICK.md](NICK.md) | Nick's reproducible Arduino IDE, OpenEcho firmware, and Python 3.11 viewer setup |
+| [docs/setup-mac.md](docs/setup-mac.md) | Arduino IDE, firmware, and Python 3.11 viewer on Apple Silicon Mac |
 
 ## Reproduce the Uno + OpenEcho development setup
 
@@ -43,7 +43,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 4. Verify and upload the sketch to an Arduino Uno over USB only for the first test.
 5. Use Python **3.11** to create a virtual environment and install `TUSS4470_shield_002/requirements.txt` before running `echo_interface.py`.
 
-See [NICK.md](NICK.md) for the exact commands, virtual-environment lifecycle, Apple Silicon/Rosetta note, and recovery steps.
+See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta, and SRAM notes.
 
 ## Repo layout
 
@@ -54,5 +54,5 @@ See [NICK.md](NICK.md) for the exact commands, virtual-environment lifecycle, Ap
 | [firmware/esp32s3/](firmware/esp32s3/) | Future ESP32-S3 Wi‑Fi port |
 | [app/](app/) | Phone / desktop viewer and fishtvt-specific app code |
 | [hardware/](hardware/) | Puck CAD, wiring photos, measurements |
-| [NICK.md](NICK.md) | Nick's local development and recovery guide |
+| [docs/setup-mac.md](docs/setup-mac.md) | Mac bench setup (Arduino + viewer) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How the three of you work in git |

@@ -30,9 +30,7 @@ brew install arduino-cli uv
 arduino-cli core update-index && arduino-cli core install arduino:avr
 ```
 
-Python viewer: **Python 3.11** only (3.12+ breaks Neumi's desktop app). See [docs/build-plan.md](../../docs/build-plan.md) §4.
-
-For the reproducible Mac setup and viewer commands, see [NICK.md](../../NICK.md).
+Python viewer: **Python 3.11** only (3.12+ breaks Neumi's desktop app). Mac steps: [docs/setup-mac.md](../../docs/setup-mac.md). Plan context: [docs/build-plan.md](../../docs/build-plan.md) §4.
 
 ## Status
 
