@@ -10,7 +10,7 @@ DIY sonar fishing bobber (fishtvt). OpenEcho TUSS4470 shield + 200 kHz transduce
 
 ## Phase
 
-Phase 2 — USB firmware and desktop-viewer bring-up. Hardware assembly is complete on shields #1 and #2; staged 12 V and transducer tests are still outstanding.
+Phase 2 — USB firmware and desktop-viewer bring-up. Shield #1 has passed 12 V, flash and a first functional ping (air vs. water). The next gate is a range-accuracy test in bigger water.
 
 ## What is true right now
 
@@ -33,18 +33,20 @@ Done:
 
 - Stacked on the Uno with tape on the USB-B port.
 - USB-only power: passed. Shield 5V and VIN LEDs (red) both light on USB alone; the VIN LED lighting on USB is slightly unexpected but harmless at this voltage.
+- 12 V barrel + USB: running (J4 VDRV–VIN, XT30 unused).
+- Firmware: upstream sketch + fishtvt 200 kHz `settings.h` flashed with `arduino-cli` (2026-11-29).
+- Transducer wired: brown → bottom pin (SIG), blue → top pin (OUTB); bare shield taped off.
+- First ping: passed as a functional test. Air gives a short ringdown (~75 samples) then a quiet floor. Water in a 1 ft glass jar gives strong, long reverberation. The transducer clearly responds to water.
 
 Not done:
 
-- 12 V barrel test
-- Flash firmware (`firmware/uno`, 200 kHz settings)
-- Transducer wired
-- First ping
+- Range-accuracy test (a 1 ft jar is too small: the bottom echo is inside the blind zone)
 
 Notes:
 
 - The shield sitting on the Uno's tall USB-B port is normal. Put electrical tape on the port before stacking.
-- Session log: [build-log/2026-11-28-jake.md](build-log/2026-11-28-jake.md)
+- Session logs: [build-log/2026-11-28-jake.md](build-log/2026-11-28-jake.md), [build-log/2026-11-29-jake.md](build-log/2026-11-29-jake.md)
+- Capture/check tool: [../app/sonar_check.py](../app/sonar_check.py)
 - Photos: [underside solder joints](../hardware/photos/2026-11-28-jake-shield1-underside-solder-joints.jpg), [top jumpers set](../hardware/photos/2026-11-28-jake-shield1-top-jumpers-set.jpg)
 
 ### Shield #2 (Nick)
@@ -78,14 +80,13 @@ Not started.
 
 ## Next
 
-1. Nick confirms the Uno was rebuilt and re-uploaded with the corrected 200 kHz `0x1E` filter setting.
-2. Run the 12 V barrel test. Leave the J4 cap on VDRV–VIN. Leave XT30 unplugged. Never put the J4 cap on the left pair while a barrel plug is in.
-3. Wire the transducer. Conductor mapping is **unverified**. Never connect the bare shield wire to board ground; insulate it until the cable construction is confirmed.
-4. Perform the first controlled water ping and log actual versus displayed distance.
+1. Shield #1: range test with a target 1–2 m away (e.g., aim along a full bathtub), and log actual vs. displayed distance. 1 m ≈ sample 105 at 1440 m/s.
+2. Nick confirms the Uno was rebuilt and re-uploaded with the corrected 200 kHz `0x1E` filter setting.
+3. Shield #2: 12 V barrel test, transducer wiring and first ping, following shield #1's log. Never put the J4 cap on the left pair while a barrel plug is in.
 
 ## Open risks
 
-- Brown → bottom pin (SIG), blue → top pin (labeled GND, actually OUTB, swings about 40 V) is a best guess, not confirmed.
+- Brown → bottom pin (SIG), blue → top pin (labeled GND, actually OUTB, swings about 40 V) works functionally (it drives and receives). Swapping the leads to see whether one way is quieter has not been tried.
 - Do not connect the transducer's bare shield to board ground.
 
 ## Pointers
