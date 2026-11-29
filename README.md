@@ -27,6 +27,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 | [docs/team.md](docs/team.md) | Jake, Tom, and Nick, and what each is known to have done |
 | [docs/architecture.md](docs/architecture.md) | Signal chain, boards, pin map, enclosure measurements |
 | [docs/bill-of-materials.md](docs/bill-of-materials.md) | Every part: who bought it, price, link, quantity, status |
+| [hardware/inventory.md](hardware/inventory.md) | Jake's workbench inventory (e.g. Mega 2560 kit) |
 | [docs/decision-log.md](docs/decision-log.md) | Dated decisions and why they were made |
 | [docs/technical-facts.md](docs/technical-facts.md) | Key numbers and the gotchas that can wreck a board |
 | [docs/build-plan.md](docs/build-plan.md) | Full step-by-step plan and the phased checklist |
@@ -54,7 +55,7 @@ See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta
 | [firmware/uno/](firmware/uno/) | Modified OpenEcho Uno firmware for 200 kHz bobber bring-up |
 | [firmware/esp32s3/](firmware/esp32s3/) | Future ESP32-S3 Wi‑Fi port |
 | [app/](app/) | Phone / desktop viewer and fishtvt-specific app code |
-| [hardware/](hardware/) | Puck CAD, wiring photos, measurements |
+| [hardware/](hardware/) | Puck CAD, wiring photos, measurements, [inventory.md](hardware/inventory.md) |
 | [docs/setup-mac.md](docs/setup-mac.md) | Mac bench setup (Arduino + viewer) |
 | [NICK.md](NICK.md) | Nick's local development and recovery guide |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How the three of you work in git |

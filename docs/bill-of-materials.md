@@ -18,6 +18,12 @@ There are **3 OpenEcho PCBs** and **1 transducer**.
 | YIHUA 926 III 60W LED soldering iron station kit (helping hands, extra tips, lead-free solder, sucker, tweezers, °C/°F, auto sleep, calibration) | 1 | **unknown** store / ASIN | **unknown** | $50 | Ordered and shipped to Tom; who paid is **unknown** | |
 | ELEGOO UNO R3 Most Complete Starter Kit | 1 | Amazon | [B01CZTLHGE](https://www.amazon.com/dp/B01CZTLHGE) | $60 | Ordered and shipped to Tom; who paid is **unknown** | Includes the Uno used for the first wired test |
 
+### Jake workbench (2026-11-29)
+
+| Item | Qty | Where | Link / identifier | Price recorded | Who paid / ordered | Notes |
+|---|---|---|---|---|---|---|
+| ELEGOO Mega 2560 R3 starter kit (full bundle) | 1 | **unknown** store / ASIN | See [hardware/inventory.md](../hardware/inventory.md) | **unknown** | Jake | On hand 2026-11-29. Full component list and bobber-relevance notes in inventory. Possible future Uno upgrade for SRAM headroom; not integrated with OpenEcho yet. |
+
 ### Arduino-test add-ons (ordered ~2026-10-16 by Jake's dad on Amazon Prime; arrived by 2026-11-18)
 
 These were the "send to dad" copy-paste list. Prices below are **as of 2026-10-16**. Variant notes were verified so the default or named option is the right one. The white vs black 12 V supply is not a functional difference; the list used the white default, ASIN B09J25Y4LW.

@@ -16,6 +16,7 @@ Phase 2 — USB firmware, viewer, and first ping. Shield #1 passed 12 V, flash, 
 
 - Board: Neumi OpenEcho TUSS4470 shield **v002** (`version 002`, `ver: 002 2025-05-02`).
 - Three shields and one transducer on hand.
+- Jake has an **ELEGOO Mega 2560 R3 starter kit** on hand (2026-11-29) — possible Uno SRAM upgrade; see [../hardware/inventory.md](../hardware/inventory.md).
 - JLC populated XT30, J4 Vdrv header, and jumper headers; team solders stacking headers and J2.
 
 ## Boards
@@ -76,4 +77,5 @@ Not started.
 |---|---|
 | Mac Uno + viewer (+ headless check) | [setup-mac.md](setup-mac.md) |
 | 200 kHz `settings.h` | [../firmware/uno/settings.h](../firmware/uno/settings.h) |
+| BOM / Jake's bench kit | [bill-of-materials.md](bill-of-materials.md), [../hardware/inventory.md](../hardware/inventory.md) |
 | Facts / plan / logs | [technical-facts.md](technical-facts.md), [build-plan.md](build-plan.md), [build-log/](build-log/) |

@@ -21,6 +21,6 @@ In the same change, update [docs/STATUS.md](docs/STATUS.md) so it is still true,
 - `firmware/uno/` — Arduino Uno + OpenEcho bring-up
 - `firmware/esp32s3/` — ESP32-S3 port (future)
 - `app/` — viewers and phone UI
-- `hardware/` — puck, wiring, photos
+- `hardware/` — puck, wiring, photos, [inventory.md](hardware/inventory.md) (workbench parts)
 
 Contributing workflow: [CONTRIBUTING.md](CONTRIBUTING.md).
