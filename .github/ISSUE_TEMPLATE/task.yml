@@ -1,0 +1,50 @@
+name: Task
+description: Planned work — build phase, doc update, firmware, or app
+title: "[task]: "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue = one concrete outcome. Prefer linking a build-plan phase from [docs/build-plan.md](https://github.com/jakedcl/fishtvt/blob/main/docs/build-plan.md).
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Build plan phase (if applicable)
+      options:
+        - "Phase 0 — verify"
+        - "Phase 1 — assemble shield"
+        - "Phase 2 — first light (Uno)"
+        - "Phase 3 — full power"
+        - "Phase 4 — ESP32 port"
+        - "Phase 5 — power system"
+        - "Phase 6 — puck"
+        - "Phase 7 — app / field"
+        - "Phase 8 — stretch"
+        - Not applicable
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What "done" looks like in one or two sentences
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Suggested steps
+      placeholder: Optional checklist
+  - type: input
+    id: owner
+    attributes:
+      label: Who might own this
+      placeholder: Jake / Tom / Nick / open
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before closing
+      options:
+        - label: Decision recorded in docs/decision-log.md (if we changed approach)
+          required: false
+        - label: Bench result noted in PR or this issue
+          required: false
