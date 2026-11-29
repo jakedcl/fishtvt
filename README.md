@@ -2,6 +2,8 @@
 
 A DIY sonar fishing bobber built by Jake, Tom, and Nick — OpenEcho TUSS4470, 200 kHz transducer, Arduino Uno bring-up, then ESP32-S3 over Wi‑Fi to a Mac or phone.
 
+Current status: see [docs/STATUS.md](docs/STATUS.md). AI agents: read AGENTS.md first.
+
 This repo holds project docs, firmware, apps, and hardware notes. If chat threads and memories were gone, **README + [docs/](docs/)** should be enough to pick the work back up.
 
 Compiled 2026-11-18 (America/New_York) from the team's Google Doc, the Nov 18 build plan, purchase and decision history from this project's chats and saved memory, and the existing [fishtvt build plan Page](https://cursor.com/canvas/store-2afc4221-67aa-487c-a0a1-398a35ada87c/6d197766-a7b8-455a-9cd3-606702357b8b). Nothing here was invented. Facts that were never recorded are marked **unknown**. Estimates from the build plan are marked **[est]**.
