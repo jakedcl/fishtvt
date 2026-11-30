@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-11-29 (America/New_York)
+Last updated: 2026-11-30 (America/New_York)
 
 Living snapshot. If a chat and this file disagrees, this file wins. Update it in the same change as any work.
 
@@ -15,8 +15,9 @@ Phase 2 — USB firmware, viewer, and first ping. Shield #1 passed 12 V, flash, 
 ## What is true right now
 
 - Board: Neumi OpenEcho TUSS4470 shield **v002** (`version 002`, `ver: 002 2025-05-02`).
-- Three shields and one transducer on hand.
-- Jake has an **ELEGOO Mega 2560 R3 starter kit** on hand (2026-11-29) — possible Uno SRAM upgrade; see [../hardware/inventory.md](../hardware/inventory.md).
+- Three shields and one transducer on hand; **Elegoo Most Complete** starter kit (first wave, 2026-10-12) — see [../hardware/inventory.md](../hardware/inventory.md).
+- **Sonar / tanks:** the 200 kHz transducer has roughly **80–100 cm blind zone** (ringdown). Small fish tanks cannot show fish directly under the face; in short tanks you may only see **multiples of tank length** (2×, 3× echoes). **Real fish testing needs ≥ 1 m** of water (dock, pond, etc.).
+- Controller plan: **Uno** wired bring-up → **Hosyond ESP32-S3 N16R8** (3-pack, Tom) — not the kit's bonus Mega. See [build-plan.md](build-plan.md).
 - JLC populated XT30, J4 Vdrv header, and jumper headers; team solders stacking headers and J2.
 
 ## Boards
@@ -77,5 +78,5 @@ Not started.
 |---|---|
 | Mac Uno + viewer (+ headless check) | [setup-mac.md](setup-mac.md) |
 | 200 kHz `settings.h` | [../firmware/uno/settings.h](../firmware/uno/settings.h) |
-| BOM / Jake's bench kit | [bill-of-materials.md](bill-of-materials.md), [../hardware/inventory.md](../hardware/inventory.md) |
+| BOM / Elegoo kit contents | [bill-of-materials.md](bill-of-materials.md), [../hardware/inventory.md](../hardware/inventory.md) |
 | Facts / plan / logs | [technical-facts.md](technical-facts.md), [build-plan.md](build-plan.md), [build-log/](build-log/) |

@@ -27,7 +27,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 | [docs/team.md](docs/team.md) | Jake, Tom, and Nick, and what each is known to have done |
 | [docs/architecture.md](docs/architecture.md) | Signal chain, boards, pin map, enclosure measurements |
 | [docs/bill-of-materials.md](docs/bill-of-materials.md) | Every part: who bought it, price, link, quantity, status |
-| [hardware/inventory.md](hardware/inventory.md) | Jake's workbench inventory (e.g. Mega 2560 kit) |
+| [hardware/inventory.md](hardware/inventory.md) | Elegoo Most Complete starter kit contents (first wave) |
 | [docs/decision-log.md](docs/decision-log.md) | Dated decisions and why they were made |
 | [docs/technical-facts.md](docs/technical-facts.md) | Key numbers and the gotchas that can wreck a board |
 | [docs/build-plan.md](docs/build-plan.md) | Full step-by-step plan and the phased checklist |
