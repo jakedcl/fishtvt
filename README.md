@@ -44,6 +44,7 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 3. Replace the upstream sketch's `settings.h` with [firmware/uno/settings.h](firmware/uno/settings.h).
 4. Verify and upload the sketch to an Arduino Uno over USB only for the first test.
 5. Use Python **3.11** to create a virtual environment and install `TUSS4470_shield_002/requirements.txt` before running `echo_interface.py`.
+6. For `app/sonar_check.py`, also `pip install -r requirements.txt` from this repo root.
 
 See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta, and SRAM notes; see [NICK.md](NICK.md) for Nick's machine-specific steps.
 

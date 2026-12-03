@@ -1,0 +1,3 @@
+# Python 3.11 deps for app/ (see docs/setup-mac.md).
+numpy>=1.24
+pyserial>=3.5
