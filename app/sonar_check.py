@@ -94,6 +94,10 @@ def analyze(profile):
 
 
 def report(name, arr, depths=None):
+    if len(arr) == 0:
+        print(f"== {name}: 0 frames ==")
+        print("no frames to analyze")
+        sys.exit("cannot analyze an empty capture")
     profile = arr.mean(axis=0)
     floor, mad, thresh, ring_end, peaks = analyze(profile)
     print(f"== {name}: {len(arr)} frames ==")
@@ -121,10 +125,22 @@ def report(name, arr, depths=None):
     return profile
 
 
+def positive_seconds(value):
+    """argparse type: --seconds must be a number greater than 0."""
+    try:
+        v = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"must be a number, got {value!r}")
+    if v <= 0:
+        raise argparse.ArgumentTypeError("must be greater than 0")
+    return v
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", default="/dev/cu.usbmodem114101")
-    ap.add_argument("--seconds", type=float, default=5)
+    ap.add_argument("--seconds", type=positive_seconds, default=5,
+                    help="capture duration in seconds (must be greater than 0)")
     ap.add_argument("--save", help="save all frames' samples to this .npy")
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"))
     a = ap.parse_args()

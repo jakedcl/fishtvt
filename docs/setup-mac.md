@@ -83,11 +83,12 @@ From the same venv, with the Uno streaming and **no** OpenEcho viewer (or Serial
 
 ```bash
 cd ~/path/to/fishtvt
+python -m pip install -r requirements.txt
 python app/sonar_check.py --seconds 5 --save tub.npy
 python app/sonar_check.py --compare air.npy tub.npy
 ```
 
-[sonar_check.py](../app/sonar_check.py): **250000** baud, XOR checksum per frame, ringdown / noise floor / peaks after sample 100, `--save` / `--compare`. Extra deps in the venv: `pyserial`, `numpy` (`pip install pyserial numpy` if missing).
+[sonar_check.py](../app/sonar_check.py): **250000** baud, XOR checksum per frame, ringdown / noise floor / peaks after sample 100, `--save` / `--compare`. Dependencies are in the repo-root [requirements.txt](../requirements.txt) (`pyserial`, `numpy`).
 
 ## Flash with arduino-cli (optional)
 

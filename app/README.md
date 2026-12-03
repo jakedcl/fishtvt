@@ -10,7 +10,7 @@ Planned: phone page served by the ESP32 at `http://192.168.4.1` — waterfall, d
 
 ## Tools
 
-- [sonar_check.py](sonar_check.py) — headless capture/check over USB. It decodes frames, checks checksums, and prints ringdown, noise floor and peaks. It can save and compare captures (e.g., air vs. water). Run it with the open_echo Python 3.11 venv: `python sonar_check.py --seconds 5 --save air.npy`, then `--compare air.npy water.npy`. Close the OpenEcho viewer first.
+- [sonar_check.py](sonar_check.py) — headless capture/check over USB. It decodes frames, checks checksums, and prints ringdown, noise floor and peaks. It can save and compare captures (e.g., air vs. water). Install deps from the repo root with `pip install -r requirements.txt`, then run it in the open_echo Python 3.11 venv: `python sonar_check.py --seconds 5 --save air.npy`, then `--compare air.npy water.npy`. Close the OpenEcho viewer first.
 
 ## Status
 
