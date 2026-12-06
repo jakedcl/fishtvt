@@ -18,6 +18,7 @@ Phase 2 — USB firmware, viewer, and first ping. The **main shield** passed 12 
 - **Three shields** are on hand only because **JLCPCB had a purchase minimum**, plus **one transducer**. The plan is **one main shield** and maybe a **spare/test** board — not one shield per person. **Elegoo Most Complete** starter kit (first wave, 2026-10-12) — see [../hardware/inventory.md](../hardware/inventory.md).
 - **Sonar / tanks:** the 200 kHz transducer has roughly **80–100 cm blind zone** (ringdown). Small fish tanks cannot show fish directly under the face; in short tanks you may only see **multiples of tank length** (2×, 3× echoes). **Real fish testing needs ≥ 1 m** of water (dock, pond, etc.).
 - Controller plan: **Uno** wired bring-up → **Hosyond ESP32-S3 N16R8** (3-pack, Tom) — not the kit's bonus Mega. See [build-plan.md](build-plan.md).
+- **ESP32-S3 bench test passed** (blink + Wi‑Fi softAP page on a phone). Shield and transducer were **not** connected. Log: [2026-12-05-jake-esp32.md](build-log/2026-12-05-jake-esp32.md). The Wi‑Fi sketch is currently flashed. Sketches: [firmware/esp32-tests/](../firmware/esp32-tests/).
 - JLC populated XT30, J4 Vdrv header, and jumper headers; team solders stacking headers and J2.
 
 ## Boards
@@ -41,7 +42,7 @@ Evidence ([2026-11-29-jake.md](build-log/2026-11-29-jake.md)):
 
 Not done:
 
-- Range-accuracy test at **1–2 m** (1440 m/s: 1 m ≈ sample **105**, 2 m ≈ sample **210**).
+- Range-accuracy test at **1–2 m** (1440 m/s: 1 m ≈ sample **105**, 2 m ≈ sample **210**). **Deferred** — no bathtub / ≥ 1 m water available right now.
 
 Notes:
 
@@ -67,9 +68,10 @@ Unassembled extra from the JLCPCB quantity minimum. Not a planned personal shiel
 
 ## Next
 
-1. **Range test** on the main shield at **1–2 m** (e.g. along a full bathtub). Example: `python app/sonar_check.py --seconds 5 --save tub.npy` from the open_echo 3.11 venv; log **measured vs displayed** in a new build-log page and update this file.
-2. **Optional:** bring up the spare as a test board — confirm **0x1E** re-upload, then 12 V and first-ping tests (mirror the main shield). Never cap J4 left pair with barrel plugged in.
-3. **ESP32-S3 swap.**
+1. **Port** the OpenEcho TUSS4470 firmware to the ESP32-S3 (code only; branch `jake/esp32-port`).
+2. **Wire** the shield to the ESP32 per the pin map — **ask Jake first**. Leave the transducer unplugged until a USB-only check passes.
+3. **Range test** on the main shield when ≥ 1 m of water is available (e.g. `python app/sonar_check.py --seconds 5 --save captures/tub.npy`). Log measured vs displayed in a new build-log page.
+4. **Battery:** use a USB power bank for testing. Adafruit LiPo #258, BQ24074 #4755, and Pololu S7V8F3 are still **not ordered**.
 
 ## Open risks
 

@@ -15,7 +15,8 @@ The live Page is the same knowledge base in interactive form. The Google Doc ["B
 - Three OpenEcho shields (JLCPCB purchase minimum, not one per person) and one transducer. Plan: **one main shield**, maybe one spare/test board. **Main shield:** 12 V, 200 kHz flash, transducer, viewer streaming — end-to-end OK; needs **≥ 1 m** water for range. **Spare:** assembled, firmware + viewer on USB; 12 V/transducer ping not yet done. Third board is an unassembled extra.
 - Tracked 200 kHz config: [firmware/uno/settings.h](firmware/uno/settings.h) (`FILTER_FREQUENCY_REGISTER 0x1E`).
 - The OpenEcho desktop viewer needs Python 3.11 on Apple Silicon Macs — see [docs/setup-mac.md](docs/setup-mac.md) and [NICK.md](NICK.md).
-- Battery, charging, puck, and app work are still ahead. The recommended power chain is now the Pololu S7V8F3 (3.3 V), not the original S13V10F5 (5 V).
+- **ESP32-S3** (Hosyond N16R8) bench test **passed** (blink + Wi‑Fi softAP); shield/transducer were not connected. See [docs/build-log/2026-12-05-jake-esp32.md](docs/build-log/2026-12-05-jake-esp32.md).
+- Battery, charging, puck, and app work are still ahead. For now a USB power bank is enough for testing. The recommended power chain is the Pololu S7V8F3 (3.3 V); LiPo #258, BQ24074 #4755, and the S7V8F3 are still not ordered.
 - Repo layout: `docs/`, `firmware/uno`, `firmware/esp32s3`, `app/`, `hardware/`. Firmware and app code start here; Neumi's upstream lives at [github.com/Neumi/open_echo](https://github.com/Neumi/open_echo) (not vendored in this repo).
 - ChatGPT threads were never pasted in, so anything that lived only there is not in this knowledge base.
 
@@ -55,6 +56,7 @@ See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta
 | [docs/](docs/) | Knowledge base (this table's files) |
 | [firmware/uno/](firmware/uno/) | Modified OpenEcho Uno firmware for 200 kHz bobber bring-up |
 | [firmware/esp32s3/](firmware/esp32s3/) | Future ESP32-S3 Wi‑Fi port |
+| [firmware/esp32-tests/](firmware/esp32-tests/) | ESP32-S3 blink and Wi‑Fi board checks (no shield) |
 | [app/](app/) | Phone / desktop viewer and fishtvt-specific app code |
 | [hardware/](hardware/) | Puck CAD, wiring photos, measurements, [inventory.md](hardware/inventory.md) |
 | [docs/setup-mac.md](docs/setup-mac.md) | Mac bench setup (Arduino + viewer) |

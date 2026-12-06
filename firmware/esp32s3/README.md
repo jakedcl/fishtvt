@@ -17,4 +17,4 @@ There is no official ESP32 driver in upstream; `matztam/open_echo_cyd_display` i
 
 ## Status
 
-Not started — Uno bench validation comes first ([firmware/uno](../uno/README.md)).
+Board bench test **passed** (blink + Wi‑Fi; shield not connected) — [../esp32-tests/](../esp32-tests/), [docs/build-log/2026-12-05-jake-esp32.md](../../docs/build-log/2026-12-05-jake-esp32.md). The OpenEcho driver port itself is **not started**.

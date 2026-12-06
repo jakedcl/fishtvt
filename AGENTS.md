@@ -26,6 +26,7 @@ Follow the STATUS and build-log rule above, and update any other doc you made st
 
 - `firmware/uno/` — Arduino Uno + OpenEcho bring-up
 - `firmware/esp32s3/` — ESP32-S3 port (future)
+- `firmware/esp32-tests/` — ESP32-S3 blink and Wi‑Fi board checks (no shield)
 - `app/` — viewers and phone UI
 - `hardware/` — puck, wiring, photos, [inventory.md](hardware/inventory.md) (workbench parts)
 - `captures/` — local sonar `.npy` files (gitignored; see [captures/README.md](captures/README.md))
