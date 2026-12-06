@@ -55,7 +55,8 @@ See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta
 |---|---|
 | [docs/](docs/) | Knowledge base (this table's files) |
 | [firmware/uno/](firmware/uno/) | Modified OpenEcho Uno firmware for 200 kHz bobber bring-up |
-| [firmware/esp32s3/](firmware/esp32s3/) | Future ESP32-S3 Wi‑Fi port |
+| [firmware/esp32/](firmware/esp32/) | ESP32-S3 OpenEcho firmware (compiles; untested on hardware) |
+| [firmware/esp32s3/](firmware/esp32s3/) | Original ESP32-S3 port spec notes |
 | [firmware/esp32-tests/](firmware/esp32-tests/) | ESP32-S3 blink and Wi‑Fi board checks (no shield) |
 | [app/](app/) | Phone / desktop viewer and fishtvt-specific app code |
 | [hardware/](hardware/) | Puck CAD, wiring photos, measurements, [inventory.md](hardware/inventory.md) |

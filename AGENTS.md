@@ -25,7 +25,8 @@ Follow the STATUS and build-log rule above, and update any other doc you made st
 ## Code locations
 
 - `firmware/uno/` — Arduino Uno + OpenEcho bring-up
-- `firmware/esp32s3/` — ESP32-S3 port (future)
+- `firmware/esp32/` — ESP32-S3 OpenEcho firmware (`fishtvt_esp32`; untested on hardware)
+- `firmware/esp32s3/` — original ESP32-S3 port spec notes
 - `firmware/esp32-tests/` — ESP32-S3 blink and Wi‑Fi board checks (no shield)
 - `app/` — viewers and phone UI
 - `hardware/` — puck, wiring, photos, [inventory.md](hardware/inventory.md) (workbench parts)
