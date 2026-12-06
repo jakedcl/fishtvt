@@ -1,5 +1,7 @@
 # firmware/esp32s3 — ESP32-S3 Wi‑Fi port
 
+> The working port now lives in [../esp32/](../esp32/) (`fishtvt_esp32`). This page keeps the original spec notes.
+
 Future home for the **Hosyond ESP32-S3 N16R8** driver that streams Neumi's **`0xAA` UDP frame** to the existing desktop and web viewers.
 
 ## Spec

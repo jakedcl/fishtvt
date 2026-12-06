@@ -68,8 +68,8 @@ Unassembled extra from the JLCPCB quantity minimum. Not a planned personal shiel
 
 ## Next
 
-1. **Port** the OpenEcho TUSS4470 firmware to the ESP32-S3 (code only; branch `jake/esp32-port`).
-2. **Wire** the shield to the ESP32 per the pin map — **ask Jake first**. Leave the transducer unplugged until a USB-only check passes.
+1. **ESP32 port: in progress.** Firmware in [../firmware/esp32/](../firmware/esp32/) compiles for `esp32:esp32:esp32s3` but is **untested on hardware**. First run the Step A self-test (transducer unplugged, no drive voltage).
+2. **Wire** the shield to the ESP32 per [../firmware/esp32/README.md](../firmware/esp32/README.md) — **ask Jake first**. Leave the transducer unplugged until the self-test passes. Drive voltage without the Uno: MT3608 → XT30 or 12 V → shield VIN pin (Jake decides; never both).
 3. **Range test** on the main shield when ≥ 1 m of water is available (e.g. `python app/sonar_check.py --seconds 5 --save captures/tub.npy`). Log measured vs displayed in a new build-log page.
 4. **Battery:** use a USB power bank for testing. Adafruit LiPo #258, BQ24074 #4755, and Pololu S7V8F3 are still **not ordered**.
 
