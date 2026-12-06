@@ -4,7 +4,7 @@ Prices are what was recorded at the time, not live prices. **Unknown** means it 
 
 The Elegoo kit is the **ELEGOO Most Complete starter kit**, Amazon ASIN [B01CZTLHGE](https://www.amazon.com/dp/B01CZTLHGE). It includes an **Uno R3** (OpenEcho bring-up), a **bonus Mega 2560** (not on the product plan), sensors, breadboards, jumpers, power parts, and more — full list in [hardware/inventory.md](../hardware/inventory.md). It does **not** include stacking headers, screw terminals, jumper caps, XT30 connectors, or a multimeter. A different kit, [B01D8KOZF4](https://www.amazon.com/dp/B01D8KOZF4), was looked at by mistake; that is not what the team has.
 
-There are **3 OpenEcho PCBs** and **1 transducer**.
+There are **3 OpenEcho PCBs** and **1 transducer**. Quantity 3 is only because **JLCPCB had a purchase minimum** — the plan is **one main shield**, plus maybe one spare/test board, not one shield per person.
 
 ## In hand
 
@@ -13,7 +13,7 @@ There are **3 OpenEcho PCBs** and **1 transducer**.
 | Item | Qty | Where | Link / identifier | Price recorded | Who paid / ordered | Notes |
 |---|---|---|---|---|---|---|
 | Hosyond ESP32-S3-WROOM-1 dev board, dual-mode, N16R8 (16 MB flash, 8 MB octal PSRAM) | 3-pack | Amazon | [B0F5QCK6X5](https://www.amazon.com/dp/B0F5QCK6X5) | $20 | Tom ordered and paid $20 | The "brain": code, Wi‑Fi, Bluetooth, onboard regulator |
-| OpenEcho TUSS4470 PCB, almost certainly v002 | 3 | JLCPCB, from Neumi's Gerber, BOM, and CPL (OpenEcho itself was sold out) | Design: [github.com/Neumi/open_echo](https://github.com/Neumi/open_echo). Fabricator: [jlcpcb.com](https://jlcpcb.com) | ~$70 | Jake ordered | Exact invoice total, order date, and which through-hole parts JLC soldered are **unknown**. Doc said ~2 weeks lead time. Confirm silkscreen `ver: 002 2025-05-02`. |
+| OpenEcho TUSS4470 PCB, almost certainly v002 | 3 | JLCPCB, from Neumi's Gerber, BOM, and CPL (OpenEcho itself was sold out) | Design: [github.com/Neumi/open_echo](https://github.com/Neumi/open_echo). Fabricator: [jlcpcb.com](https://jlcpcb.com) | ~$70 | Jake ordered | Qty 3 was a **JLCPCB purchase minimum**, not one board per person. Exact invoice total, order date, and which through-hole parts JLC soldered are **unknown**. Doc said ~2 weeks lead time. Confirm silkscreen `ver: 002 2025-05-02`. |
 | Wuxi Lianhui LH-SS200-02A 200 kHz transducer | 1 | Alibaba | [listing](https://www.alibaba.com/product-detail/Range-customization-lakes-river-surveys-no_1600829423846.html) | $40 (shipped) | Jake ordered | Waterproof, no built-in circuit, MOQ 1, ~10 cm run. Neumi rates it 3 stars: ~2 m in air, >30 m in water at 20 V, 200 kHz ±4 kHz, PZT-4, 14° ±1° beam, 1500 pF, 500 Ω shunt, −20 to 70 °C, ABS. Doc said "shipped by November"; memory records it arrived by 2026-10-12. |
 | YIHUA 926 III 60W LED soldering iron station kit (helping hands, extra tips, lead-free solder, sucker, tweezers, °C/°F, auto sleep, calibration) | 1 | **unknown** store / ASIN | **unknown** | $50 | Ordered and shipped to Tom; who paid is **unknown** | |
 | ELEGOO Most Complete starter kit | 1 | Amazon | [B01CZTLHGE](https://www.amazon.com/dp/B01CZTLHGE) | $60 | Ordered and shipped to Tom; who paid is **unknown** | Arrived by 2026-10-12. **Uno R3** drives the wired OpenEcho tests; **Mega 2560** is a bonus in the box, not on the Uno → ESP32-S3 plan. Full contents: [hardware/inventory.md](../hardware/inventory.md). |

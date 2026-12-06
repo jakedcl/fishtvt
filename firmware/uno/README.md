@@ -34,4 +34,4 @@ Python viewer: **Python 3.11** only (3.12+ breaks Neumi's desktop app). Mac step
 
 ## Status
 
-The 200 kHz settings are tracked. A compile completed on Nick's Mac. On 2026-11-29 shield #1 was flashed from Jake's Mac with `arduino-cli compile --fqbn arduino:avr:uno .` then `arduino-cli upload -p /dev/cu.usbmodem114101 --fqbn arduino:avr:uno .` (2,007/2,048 bytes SRAM). It passed 12 V and a first functional ping; see [docs/build-log/2026-11-29-jake.md](../../docs/build-log/2026-11-29-jake.md).
+The 200 kHz settings are tracked. A compile completed on Nick's Mac. On 2026-11-29 the main shield was flashed from Jake's Mac with `arduino-cli compile --fqbn arduino:avr:uno .` then `arduino-cli upload -p /dev/cu.usbmodem114101 --fqbn arduino:avr:uno .` (2,007/2,048 bytes SRAM). It passed 12 V and a first functional ping; see [docs/build-log/2026-11-29-jake.md](../../docs/build-log/2026-11-29-jake.md).

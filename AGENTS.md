@@ -4,7 +4,7 @@ This repo is the source of truth. Chat history is not.
 
 ## Before any work
 
-1. Read [docs/STATUS.md](docs/STATUS.md). It is the current state of the project and each board.
+1. Read [docs/STATUS.md](docs/STATUS.md). It is the current state of the project. There is one **main shield** and maybe a spare/test board — not one shield per person.
 2. For Apple Silicon Mac bench setup (Arduino + OpenEcho viewer), see [docs/setup-mac.md](docs/setup-mac.md). Nick's personal setup notes: [NICK.md](NICK.md).
 3. Open only the other docs you need from the map in [docs/README.md](docs/README.md) (decisions, technical facts, build plan, open questions, BOM, architecture).
 

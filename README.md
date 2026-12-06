@@ -10,9 +10,9 @@ Compiled 2026-11-18 (America/New_York) from the team's Google Doc, the Nov 18 bu
 
 The live Page is the same knowledge base in interactive form. The Google Doc ["Bobber Stuff"](https://docs.google.com/document/d/1AN3i5JvXJfU4TTV5cz13w_jOz5IL5zitRllV0lRUmz0/edit) was read only and was not edited.
 
-## Current snapshot (2026-11-29)
+## Current snapshot (2026-12-05)
 
-- Three OpenEcho shields and one transducer. **Shield #1:** 12 V, 200 kHz flash, transducer, viewer streaming — end-to-end OK; needs **≥ 1 m** water for range. **Shield #2 (Nick):** firmware + viewer on USB; 12 V/transducer ping next.
+- Three OpenEcho shields (JLCPCB purchase minimum, not one per person) and one transducer. Plan: **one main shield**, maybe one spare/test board. **Main shield:** 12 V, 200 kHz flash, transducer, viewer streaming — end-to-end OK; needs **≥ 1 m** water for range. **Spare:** assembled, firmware + viewer on USB; 12 V/transducer ping not yet done. Third board is an unassembled extra.
 - Tracked 200 kHz config: [firmware/uno/settings.h](firmware/uno/settings.h) (`FILTER_FREQUENCY_REGISTER 0x1E`).
 - The OpenEcho desktop viewer needs Python 3.11 on Apple Silicon Macs — see [docs/setup-mac.md](docs/setup-mac.md) and [NICK.md](NICK.md).
 - Battery, charging, puck, and app work are still ahead. The recommended power chain is now the Pololu S7V8F3 (3.3 V), not the original S13V10F5 (5 V).
