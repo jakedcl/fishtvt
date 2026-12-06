@@ -2,7 +2,7 @@
 
 One file per session: `YYYY-MM-DD-<who>.md`.
 
-Write what was done, test results, photo links, problems, and the next step. The living snapshot is [docs/STATUS.md](../STATUS.md) — update that too.
+Write what was done, test results, photo links, problems, and the next step. [docs/STATUS.md](../STATUS.md) stays short — current truth and Next only; update it with a small edit in the same PR.
 
 - [2026-11-28-jake.md](2026-11-28-jake.md) — first meetup; shield #1 soldered, tested, jumpers set.
 - [2026-11-29-nick.md](2026-11-29-nick.md) — shield #2 software bring-up, 200 kHz settings, and Python 3.11 viewer setup.

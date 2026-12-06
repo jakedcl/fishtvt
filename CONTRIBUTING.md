@@ -16,15 +16,15 @@ cd fishtvt
 
 ## One branch per feature or fix
 
-Do **not** push directly to `main`. Use a short branch name that says what you are doing:
+Do **not** push directly to `main`. Branch as `jake/short-topic` or `nick/short-topic` (cloud agents use the same prefixes):
 
 ```bash
 git checkout main
 git pull origin main
-git checkout -b yourname/short-topic
+git checkout -b jake/short-topic
 ```
 
-Examples: `jake/uno-200k-settings`, `tom/esp32-wiring-doc`, `nick/puck-measurements`.
+Examples: `jake/uno-200k-settings`, `nick/puck-measurements`. Tom can use `tom/…` if he is contributing.
 
 ## Make changes, commit, push
 
@@ -33,7 +33,7 @@ Examples: `jake/uno-200k-settings`, `tom/esp32-wiring-doc`, `nick/puck-measureme
 git status
 git add path/to/file
 git commit -m "Short sentence: what changed and why"
-git push -u origin yourname/short-topic
+git push -u origin jake/short-topic
 ```
 
 Write commit messages in plain English so someone can read the log six months later.
@@ -43,7 +43,7 @@ Write commit messages in plain English so someone can read the log six months la
 1. Go to [github.com/jakedcl/fishtvt](https://github.com/jakedcl/fishtvt) after you push.
 2. GitHub usually shows a **Compare & pull request** button for your branch. Click it.
 3. Give the PR a title and a few sentences: what you did, what still needs bench testing.
-4. Ask Jake (or another teammate) to review before merge.
+4. **Jake merges.** Do not merge to `main` unless Jake says to.
 
 After merge, delete the branch on GitHub if it offers to — keeps the repo tidy.
 

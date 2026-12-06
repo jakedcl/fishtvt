@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-05 (America/New_York)
 
-Living snapshot. If a chat and this file disagrees, this file wins. Update it in the same change as any work.
+Living snapshot of **current truth** and **Next**. If a chat and this file disagrees, this file wins. Keep edits small and update this file in the same PR as the work. Session details (what you tried, captures, photos) go in [build-log/](build-log/) as `YYYY-MM-DD-<name>.md`.
 
 ## Project
 
