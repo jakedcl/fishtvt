@@ -2,12 +2,12 @@
 
 Arduino C++ firmware for the **Hosyond ESP32-S3 N16R8** driving the **OpenEcho TUSS4470 shield v002**. It is a port of Neumi's Uno sketch (`TUSS4470_shield_002/arduino/TUSS4470_arduino/`) with the same 200 kHz settings as [../uno/settings.h](../uno/settings.h).
 
-> **Status: compiles, NOT tested on hardware yet.** Do each step below in order. **Jake decides every wiring step; agents ask Jake before any hardware change.**
+> **Status: compiles; bench-tested on hardware (self-test, bucket pings, phone page over AP).** Do each step below in order. **Jake decides every wiring step; agents ask Jake before any hardware change.**
 
 What it does:
 
 - Sends the **same `0xAA` frame** as the Uno (1 + 6 + 1800 + 1 bytes, XOR checksum) over USB serial at **250000 baud**. The OpenEcho desktop viewer and `app/sonar_check.py` read it unchanged.
-- Makes Wi‑Fi **`fishtvt`** / **`fishfish123`**. It broadcasts each frame over UDP on **5005** (desktop viewer) and **9999** (OpenEcho web app), and serves a phone page at **http://192.168.4.1** with the depth and a live trace.
+- Makes Wi‑Fi **`fishtvt`** / **`fishfish123`**. It broadcasts each frame over UDP on **5005** (desktop viewer) and **9999** (OpenEcho web app), and serves a **fish-finder phone page** at **http://192.168.4.1** (echogram waterfall, depth readout, gain/range/pause). The page is embedded in flash — no internet/CDN.
 - At boot, it writes the TUSS4470 registers, reads them back, and prints **`SELFTEST PASS`** or **`SELFTEST FAIL`**. The onboard LED turns **green** for pass, **red** for fail.
 
 Files: [fishtvt_esp32/fishtvt_esp32.ino](fishtvt_esp32/fishtvt_esp32.ino), [fishtvt_esp32/settings.h](fishtvt_esp32/settings.h).
@@ -114,21 +114,30 @@ python app/sonar_check.py --port /dev/cu.usbmodem5CE60325551 --seconds 5 --save 
 
 Opening the port resets the ESP32. Frames start about 2 s later, so a 5 s capture gets roughly 3 s of data.
 
-## Step C — phone page
+## Step C — phone page (fish finder UI)
 
-On your phone, join Wi‑Fi **fishtvt** (password `fishfish123`), then open **http://192.168.4.1**. It shows the depth in meters (the strongest echo after the blind zone, at 1440 m/s) and a live trace that refreshes twice a second.
+1. Join Wi‑Fi **`fishtvt`** (password **`fishfish123`**). The phone has no internet on this AP; that is expected.
+2. Open **http://192.168.4.1** in the mobile browser (Safari or Chrome).
+3. You should see:
+   - A **large depth** in meters (strongest echo after the blind zone, 1440 m/s).
+   - A **scrolling echogram**: each ping is one vertical color column; new pings enter on the **right** and scroll **left** (warm/bright = strong echo).
+   - **Depth labels** down the left (meters) and a **grey blind zone** at the top (ring-down; first `BLINDZONE_SAMPLE_END` samples).
+   - **Gain** (echo contrast), **Range** (max depth zoom: 3–17 m), and **Pause**.
+4. Status line shows ping count, **measured µs/sample** (boot ADC calibration — often ~12.80 µs, not the Uno viewer’s 13.20 µs), and columns per second (~19 at full ping rate).
+
+Reflash after firmware changes; hard-refresh the page if the UI looks like the old line trace.
 
 For the desktop viewer over Wi‑Fi: join `fishtvt` on the Mac, open `echo_interface.py`, set UDP port **5005**, and click **Connect UDP**. UDP is only sent while someone is connected to the Wi‑Fi.
 
 ## Sample rate and depth scale
 
 - The viewer and `sonar_check.py` assume **13.2 µs per sample** (the Uno's ADC speed). The firmware asks the ESP32 ADC (DMA continuous mode) for **75,758 Hz = 13.2 µs**, so depth scaling should match.
-- The real rate is **measured at boot** and printed on the `ADC:` line. If it differs from 13.2 µs by more than 0.4 µs, a warning prints. The viewer's depth will then be off by that ratio; the phone page always uses the measured rate.
+- The real rate is **measured at boot** and printed on the `ADC:` line (e.g. **12.80 µs** on Jake’s board vs **13.20 µs** assumed by the Uno viewer and `sonar_check.py`). If it differs from 13.2 µs by more than 0.4 µs, a warning prints. The OpenEcho desktop viewer depth will be off by that ratio; the **phone page always uses the measured rate** for depth labels and the echogram.
 - Max range: 1800 samples × 13.2 µs ≈ **17 m** in water. The blind zone is still the first 100 samples (~0.95 m).
 
 ## Known gaps
 
-- Untested on hardware. These are unverified: ADC start-to-burst alignment (the firmware drops the samples taken before the burst using `micros()`), the real ADC rate, and whether SPI works without VPWR.
+- Early bring-up only (bucket / bench). Still to verify: ADC start-to-burst alignment at long range, depth accuracy vs a tape measure, and behavior on open water.
 - The ESP32 ADC reads about 0–3.1 V; strong echoes may clip, which is harmless for depth.
 - `temp` and `vDrv` in the frame are always 0, and OUT_4 threshold detection is not used: depth is the strongest sample after the blind zone, the same as our Uno settings.
 - Wi‑Fi sends between pings, but may still add noise; set `WIFI_ENABLED 0` to compare.

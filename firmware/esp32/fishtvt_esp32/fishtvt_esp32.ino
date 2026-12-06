@@ -1,7 +1,7 @@
 // fishtvt ESP32-S3 firmware for the OpenEcho TUSS4470 shield v002.
 // Port of Neumi/open_echo TUSS4470_arduino (Uno). Same 0xAA frame over
 // USB serial at 250000 baud, plus Wi-Fi UDP and a phone page.
-// UNTESTED ON HARDWARE. See ../README.md before wiring anything.
+// See ../README.md before wiring anything.
 
 #include "settings.h"
 #include <SPI.h>
@@ -215,34 +215,102 @@ static float indexToMeters(uint16_t idx) { return idx * samplePeriodUs * 1e-6f *
 static WebServer server(80);
 static int udpSock = -1;
 
-static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>fishtvt</title>
-<style>body{font-family:sans-serif;background:#0b1d2a;color:#e8f1f5;text-align:center;margin:0;padding:12px}
-#d{font-size:4em;margin:8px 0}canvas{width:100%;max-width:700px;height:260px;background:#06121b;border-radius:8px}
-small{color:#8fb3c7}</style></head><body>
-<h2>fishtvt sonar</h2><div id="d">--</div><small id="s">waiting...</small><br><br>
-<canvas id="c" width="700" height="260"></canvas>
-<p><small>Trace = echo strength vs distance (left = transducer). Blind zone is shaded.</small></p>
+static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>fishtvt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#050a10;color:#dde8ef}
+.hdr{text-align:center;padding:10px 12px 6px;background:#0a1520;border-bottom:1px solid #1a3040}
+#d{font-size:clamp(2.8rem,12vw,4.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#7ee8d6}
+#s{font-size:.78rem;color:#6a8fa3;margin-top:4px}
+.chart-wrap{padding:8px 6px 4px}
+canvas{display:block;width:100%;height:auto;border-radius:6px;background:#030810;touch-action:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;padding:10px 12px 16px;font-size:.85rem}
+.ctrl label{display:flex;align-items:center;gap:8px;color:#8fb3c7}
+.ctrl input[type=range]{width:120px;accent-color:#4fd1c5}
+.ctrl select{background:#0f1f2a;color:#e8f1f5;border:1px solid #2a4555;border-radius:6px;padding:6px 8px}
+.ctrl button{background:#1a3344;color:#e8f1f5;border:1px solid #3a6070;border-radius:8px;padding:8px 16px;font-size:.9rem}
+.ctrl button.on{background:#3d2a10;border-color:#d69e2e;color:#fbd38d}
+</style></head><body>
+<header class="hdr"><div id="d">--</div><div id="s">waiting for sonar…</div></header>
+<div class="chart-wrap"><canvas id="c" width="320" height="360"></canvas></div>
+<div class="ctrl">
+<label>Gain <input type="range" id="gain" min="32" max="480" value="168"></label>
+<label>Range <select id="range"><option value="3">3 m</option><option value="5" selected>5 m</option><option value="10">10 m</option><option value="15">15 m</option><option value="17">Full</option></select></label>
+<button type="button" id="pause">Pause</button>
+</div>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-async function tick(){try{const r=await fetch('/data',{cache:'no-store'});const j=await r.json();
-document.getElementById('d').textContent=j.depth_m.toFixed(2)+' m';
-document.getElementById('s').textContent='ping '+j.ping+' | sample '+j.depth_index+' | '+j.us.toFixed(2)+' us/sample | max range '+j.max_m.toFixed(1)+' m';
-const t=j.trace,W=c.width,H=c.height;x.clearRect(0,0,W,H);
-x.fillStyle='#1d3443';x.fillRect(0,0,W*j.blind/j.n,H);
-x.strokeStyle='#4fd1c5';x.lineWidth=2;x.beginPath();
-for(let i=0;i<t.length;i++){const px=i*W/(t.length-1),py=H-t[i]*H/255;i?x.lineTo(px,py):x.moveTo(px,py);}
-x.stroke();const dx=W*j.depth_index/j.n;x.strokeStyle='#f6ad55';x.beginPath();x.moveTo(dx,0);x.lineTo(dx,H);x.stroke();
-}catch(e){document.getElementById('s').textContent='no data';}setTimeout(tick,500);}tick();
+(function(){
+const SOUND=1440,LW=44,INTERVAL=53;
+const cv=document.getElementById('c'),g=cv.getContext('2d'),gainEl=document.getElementById('gain'),rangeEl=document.getElementById('range'),pauseEl=document.getElementById('pause');
+let cols=null,cw=0,ch=0,img=null,last=null,paused=false,fc=0,fpsT=0,fps=0;
+function maxDepthM(){const v=+rangeEl.value;return v>=17?(last?last.max_m:17):v;}
+function maxSample(n,us,zM){return Math.min(n-1,zM*2/(us*1e-6*SOUND));}
+function sampleForY(y,H,n,us,zM){const ms=maxSample(n,us,zM);return H<2?0:(y/(H-1))*ms;}
+function ampAt(s,n,t){if(!t||!t.length||n<2)return 0;const f=s/(n-1)*(t.length-1),i=Math.floor(f),r=f-i;return t[i]*(1-r)+t[Math.min(i+1,t.length-1)]*r;}
+function sonarColor(a){
+ a=Math.min(255,Math.max(0,a))|0;if(a<8)return[4,8,14];if(a<40)return[8,18,36];
+ if(a<90)return[10,48,72];if(a<140)return[20,110,95];if(a<190)return[180,200,60];
+ if(a<230)return[240,140,40];return[255,240,200];
+}
+function layout(){
+ const dpr=Math.min(window.devicePixelRatio||1,2),full=Math.floor((cv.parentElement.clientWidth||320)*dpr);
+ const h=Math.floor(Math.min(400,Math.max(260,window.innerHeight*.52))*dpr),w=Math.max(80,full-LW);
+ if(w===cw&&h===ch&&cols){cv.width=w+LW;cv.height=h;return;}
+ cw=w;ch=h;cv.width=w+LW;cv.height=h;cols=new Uint8Array(w*h);img=g.createImageData(w,h);
+}
+function pushColumn(j){
+ layout();const H=ch,W=cw,zM=maxDepthM(),gn=+gainEl.value/128,ms=maxSample(j.n,j.us,zM);
+ cols.copyWithin(0,H,W*H);
+ for(let y=0;y<H;y++){
+  let a=ampAt(sampleForY(y,H,j.n,j.us,zM),j.n,j.trace)*gn;if(a>255)a=255;
+  cols[(W-1)*H+y]=a|0;
+ }
+ last=j;
+}
+function draw(){
+ layout();if(!cols||!last){g.fillStyle='#030810';g.fillRect(0,0,cv.width,cv.height);return;}
+ const H=ch,W=cw,zM=maxDepthM(),px=img.data,j=last,ms=maxSample(j.n,j.us,zM);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const a=cols[x*H+y],[r,gc,b]=sonarColor(a),i=(y*W+x)*4;px[i]=r;px[i+1]=gc;px[i+2]=b;px[i+3]=255;
+ }
+ g.fillStyle='#030810';g.fillRect(0,0,cw+LW,ch);g.putImageData(img,LW,0);
+ const blindEnd=Math.min(H,(Math.min(j.blind,ms)/ms)*H);
+ g.fillStyle='rgba(28,36,46,.88)';g.fillRect(LW,0,W,blindEnd);
+ g.strokeStyle='rgba(90,120,140,.45)';g.lineWidth=1;g.beginPath();
+ const step=zM<=5?1:zM<=10?2:5;
+ for(let m=0;m<=zM;m+=step){const sy=Math.min(H-1,m/zM*(H-1));g.moveTo(LW,sy);g.lineTo(LW+W,sy);}
+ g.stroke();
+ g.fillStyle='rgba(140,170,190,.9)';g.font=(Math.max(10,Math.round(11*(window.devicePixelRatio||1)))+'px system-ui');
+ g.textAlign='right';g.textBaseline='middle';
+ for(let m=0;m<=zM;m+=step){const sy=Math.min(H-1,m/zM*(H-1));g.fillText(m+'m',LW-4,sy);}
+ const dy=Math.min(H-1,j.depth_m/zM*(H-1));
+ g.strokeStyle='rgba(246,173,85,.95)';g.lineWidth=2;g.beginPath();g.moveTo(LW,dy);g.lineTo(LW+W,dy);g.stroke();
+}
+async function tick(){
+ if(!paused){try{
+  const r=await fetch('/data',{cache:'no-store'});const j=await r.json();
+  document.getElementById('d').textContent=j.depth_m.toFixed(2)+' m';
+  fc++;const now=performance.now();if(now-fpsT>999){fps=fc;fc=0;fpsT=now;}
+  document.getElementById('s').textContent='ping '+j.ping+' · '+j.us.toFixed(2)+' µs/sample (measured) · '+fps+' col/s';
+  pushColumn(j);
+ }catch(e){document.getElementById('s').textContent='no data — check Wi‑Fi';}}
+ draw();setTimeout(tick,INTERVAL);
+}
+pauseEl.onclick=()=>{paused=!paused;pauseEl.classList.toggle('on',paused);pauseEl.textContent=paused?'Resume':'Pause';};
+rangeEl.onchange=()=>{if(cols)cols.fill(0);draw();};
+window.onresize=()=>{cols=null;draw();};
+tick();
+})();
 </script></body></html>)HTML";
 
 static void handleRoot() { server.send_P(200, "text/html", PAGE); }
 
 static void handleData() {
-  const int POINTS = 300;
+  const int POINTS = 360;
   const int step = NUM_SAMPLES / POINTS;
   String s;
-  s.reserve(1600);
+  s.reserve(2200);
   s += "{\"depth_m\":"; s += String(indexToMeters(depthIndex), 3);
   s += ",\"depth_index\":"; s += depthIndex;
   s += ",\"ping\":"; s += pingCount;
@@ -292,7 +360,7 @@ void setup() {
   Serial.begin(SERIAL_BAUD);
   delay(300);
   Serial.println();
-  Serial.println("fishtvt ESP32-S3 OpenEcho firmware (untested on hardware)");
+  Serial.println("fishtvt ESP32-S3 OpenEcho firmware");
 
   pinMode(PIN_NCS, OUTPUT);
   digitalWrite(PIN_NCS, HIGH);

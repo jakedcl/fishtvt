@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-05 (America/New_York)
+Last updated: 2026-12-06 (America/New_York)
 
 Living snapshot of **current truth** and **Next**. If a chat and this file disagrees, this file wins. Keep edits small and update this file in the same PR as the work. Session details (what you tried, captures, photos) go in [build-log/](build-log/) as `YYYY-MM-DD-<name>.md`.
 
@@ -68,9 +68,9 @@ Unassembled extra from the JLCPCB quantity minimum. Not a planned personal shiel
 
 ## Next
 
-1. **ESP32 port: in progress.** Firmware in [../firmware/esp32/](../firmware/esp32/) compiles for `esp32:esp32:esp32s3` but is **untested on hardware**. First run the Step A self-test (transducer unplugged, no drive voltage).
-2. **Wire** the shield to the ESP32 per [../firmware/esp32/README.md](../firmware/esp32/README.md) — **ask Jake first**. Leave the transducer unplugged until the self-test passes. Drive voltage without the Uno: MT3608 → XT30 or 12 V → shield VIN pin (Jake decides; never both).
-3. **Range test** on the main shield when ≥ 1 m of water is available (e.g. `python app/sonar_check.py --seconds 5 --save captures/tub.npy`). Log measured vs displayed in a new build-log page.
+1. **ESP32:** [../firmware/esp32/](../firmware/esp32/) — self-test, bucket pings, and phone page over AP confirmed on hardware; echogram fish-finder UI on branch `jake/phone-app`. Measured ADC ~12.80 µs/sample (viewer assumes 13.20 µs).
+2. **Range accuracy:** bucket or tub test — log measured vs displayed depth in a new build-log page; compare USB viewer (13.2 µs) vs phone page (measured rate).
+3. **Range test** on the main Uno shield when ≥ 1 m of water is available (e.g. `python app/sonar_check.py --seconds 5 --save captures/tub.npy`).
 4. **Battery:** use a USB power bank for testing. Adafruit LiPo #258, BQ24074 #4755, and Pololu S7V8F3 are still **not ordered**.
 
 ## Open risks
