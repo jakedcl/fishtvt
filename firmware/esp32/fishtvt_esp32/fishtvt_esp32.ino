@@ -23,7 +23,9 @@ struct __attribute__((packed)) Frame {
   uint8_t checksum;
 };
 static Frame frame;
-static const size_t FRAME_LEN = 1 + 2 + 2 + 2 + NUM_SAMPLES + 1;
+static uint8_t serialFrame[1 + 2 + 2 + 2 + NUM_SAMPLES + 1];
+static const size_t FRAME_LEN = sizeof(serialFrame);
+static_assert(sizeof(Frame) == sizeof(serialFrame), "frame layout");
 static_assert(sizeof(Frame) == 1 + 2 + 2 + 2 + NUM_SAMPLES + 1, "frame must match the Uno layout");
 
 static uint16_t depthIndex = 0;
@@ -240,11 +242,6 @@ static void updatePhoneJson() {
   snprintf(p, (size_t)(end - p), "]}");
 }
 
-// Serve pending HTTP before ADC capture so Wi-Fi TX/RX is less likely during ping().
-static void wifiDrainBeforePing() {
-  for (int i = 0; i < 8; i++) server.handleClient();
-}
-
 static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>fishtvt</title>
@@ -430,17 +427,13 @@ void loop() {
     return;
   }
 
-#if WIFI_ENABLED
-  wifiDrainBeforePing();
-#endif
   ping();
   buildFrame();
-#if WIFI_ENABLED
-  updatePhoneJson();
-#endif
-  Serial.write(reinterpret_cast<uint8_t *>(&frame), FRAME_LEN);
+  memcpy(serialFrame, &frame, FRAME_LEN);
+  Serial.write(serialFrame, FRAME_LEN);
 #if WIFI_ENABLED
   if (WiFi.softAPgetStationNum() > 0) {
+    updatePhoneJson();
     udpSend(UDP_PORT_DESKTOP);
     udpSend(UDP_PORT_WEB);
   }
