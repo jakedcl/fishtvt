@@ -23,10 +23,8 @@ struct __attribute__((packed)) Frame {
   uint8_t checksum;
 };
 static Frame frame;
-static uint8_t serialFrame[1 + 2 + 2 + 2 + NUM_SAMPLES + 1];
-static const size_t FRAME_LEN = sizeof(serialFrame);
-static_assert(sizeof(Frame) == sizeof(serialFrame), "frame layout");
-static_assert(sizeof(Frame) == 1 + 2 + 2 + 2 + NUM_SAMPLES + 1, "frame must match the Uno layout");
+static const size_t FRAME_LEN = 1 + 2 + 2 + 2 + NUM_SAMPLES + 1;
+static_assert(sizeof(Frame) == FRAME_LEN, "frame must match the Uno layout");
 
 static uint16_t depthIndex = 0;
 static float samplePeriodUs = 1e6f / ADC_SAMPLE_FREQ_HZ;  // replaced by boot measurement
@@ -219,10 +217,18 @@ static int udpSock = -1;
 static const int PHONE_TRACE_POINTS = 360;
 static char phoneDataJson[2400];
 
+static char *appendU8(char *p, const char *end, uint8_t v) {
+  if (p + 3 >= end) return p;
+  if (v >= 100) *p++ = (char)('0' + (v / 100));
+  if (v >= 10) *p++ = (char)('0' + ((v / 10) % 10));
+  *p++ = (char)('0' + (v % 10));
+  return p;
+}
+
 static void updatePhoneJson() {
   const int step = NUM_SAMPLES / PHONE_TRACE_POINTS;
   char *p = phoneDataJson;
-  char *const end = phoneDataJson + sizeof(phoneDataJson);
+  const char *end = phoneDataJson + sizeof(phoneDataJson) - 2;
   int n = snprintf(p, (size_t)(end - p),
                    "{\"depth_m\":%.3f,\"depth_index\":%u,\"ping\":%lu,\"us\":%.3f,\"n\":%d,\"blind\":%d,"
                    "\"max_m\":%.2f,\"trace\":[",
@@ -235,11 +241,15 @@ static void updatePhoneJson() {
     uint8_t m = 0;
     for (int i = pt * step; i < (pt + 1) * step; i++)
       if (frame.samples[i] > m) m = frame.samples[i];
-    n = snprintf(p, (size_t)(end - p), pt ? ",%u" : "%u", m);
-    if (n < 0 || (size_t)n >= (size_t)(end - p)) return;
-    p += n;
+    if (pt) *p++ = ',';
+    p = appendU8(p, end, m);
+    if (p >= end) return;
   }
-  snprintf(p, (size_t)(end - p), "]}");
+  if (p + 2 < end) {
+    *p++ = ']';
+    *p++ = '}';
+    *p = '\0';
+  }
 }
 
 static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -341,6 +351,7 @@ static void handleData() {
 
 static void wifiSetup() {
   WiFi.mode(WIFI_AP);
+  WiFi.setSleep(WIFI_PS_NONE);
   bool ok = WiFi.softAP(WIFI_SSID, WIFI_PASS);
   Serial.printf("Wi-Fi AP %s: ssid=%s pass=%s page=http://%s\n", ok ? "OK" : "FAILED", WIFI_SSID, WIFI_PASS,
                 WiFi.softAPIP().toString().c_str());
@@ -427,12 +438,17 @@ void loop() {
     return;
   }
 
+#if WIFI_ENABLED
+  const bool phoneOn = WiFi.softAPgetStationNum() > 0;
+  if (phoneOn) {
+    for (int i = 0; i < 4; i++) server.handleClient();
+  }
+#endif
   ping();
   buildFrame();
-  memcpy(serialFrame, &frame, FRAME_LEN);
-  Serial.write(serialFrame, FRAME_LEN);
+  Serial.write(reinterpret_cast<uint8_t *>(&frame), FRAME_LEN);
 #if WIFI_ENABLED
-  if (WiFi.softAPgetStationNum() > 0) {
+  if (phoneOn) {
     updatePhoneJson();
     udpSend(UDP_PORT_DESKTOP);
     udpSend(UDP_PORT_WEB);

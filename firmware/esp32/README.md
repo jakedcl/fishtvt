@@ -125,7 +125,7 @@ Opening the port resets the ESP32. Frames start about 2 s later, so a 5 s captur
    - **Gain** (echo contrast), **Range** (max depth zoom: 3–17 m), and **Pause**.
 4. Status line shows ping count, **measured µs/sample** (boot ADC calibration — often ~12.80 µs, not the Uno viewer’s 13.20 µs), and columns per second (~19 at full ping rate).
 
-The `/data` JSON is built in a **static buffer** after each ping (no per-request heap `String`), only when a phone is on the AP. USB serial uses a **snapshot copy** of the frame right after `buildFrame()` so the next `ping()` cannot race the transmitter.
+The ping path matches `main` when no phone is connected (`ping` → `buildFrame` → USB `Serial.write`). With a phone on the AP, the loop **drains pending HTTP** (four quick `handleClient` calls), then captures, then USB, then builds `/data` JSON in a **static buffer** (no heap `String` on request).
 
 Reflash after firmware changes; hard-refresh the page if the UI looks like the old line trace.
 
