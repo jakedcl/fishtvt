@@ -4,11 +4,9 @@ A DIY sonar fishing bobber built by Jake, Tom, and Nick — OpenEcho TUSS4470, 2
 
 Current status: see [docs/STATUS.md](docs/STATUS.md). Apple Silicon Mac setup: [docs/setup-mac.md](docs/setup-mac.md); Nick's personal notes: [NICK.md](NICK.md). AI agents: read AGENTS.md first.
 
-This repo holds project docs, firmware, apps, and hardware notes. If chat threads and memories were gone, **README + [docs/](docs/)** should be enough to pick the work back up.
+This repo holds project docs, firmware, apps, and hardware notes. **README + [docs/](docs/)** should be enough to pick the work back up.
 
-Compiled 2026-11-18 (America/New_York) from the team's Google Doc, the Nov 18 build plan, purchase and decision history from this project's chats and saved memory, and the existing [fishtvt build plan Page](https://cursor.com/canvas/store-2afc4221-67aa-487c-a0a1-398a35ada87c/6d197766-a7b8-455a-9cd3-606702357b8b). Nothing here was invented. Facts that were never recorded are marked **unknown**. Estimates from the build plan are marked **[est]**.
-
-The live Page is the same knowledge base in interactive form. The Google Doc ["Bobber Stuff"](https://docs.google.com/document/d/1AN3i5JvXJfU4TTV5cz13w_jOz5IL5zitRllV0lRUmz0/edit) was read only and was not edited.
+Built from the team's Google Doc, the Nov 18 build plan, and the project's purchase and decision history. Facts that were never recorded are marked **unknown**. Estimates from the build plan are marked **[est]**.
 
 ## Current snapshot (2026-12-05)
 
@@ -62,4 +60,4 @@ See [docs/setup-mac.md](docs/setup-mac.md) for commands, `venv` vs `uv`, Rosetta
 | [hardware/](hardware/) | Puck CAD, wiring photos, measurements, [inventory.md](hardware/inventory.md) |
 | [docs/setup-mac.md](docs/setup-mac.md) | Mac bench setup (Arduino + viewer) |
 | [NICK.md](NICK.md) | Nick's local development and recovery guide |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How the three of you work in git |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How we work in git |
