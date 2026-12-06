@@ -279,7 +279,7 @@ canvas{display:block;width:100%;height:auto;border-radius:6px;background:#030810
 </div>
 <script>
 (function(){
-const SOUND=1440,LW=44,INTERVAL=65;
+const SOUND=1440,LW=44,INTERVAL=53;
 const cv=document.getElementById('c'),g=cv.getContext('2d'),gainEl=document.getElementById('gain'),rangeEl=document.getElementById('range'),pauseEl=document.getElementById('pause');
 let cols=null,cw=0,ch=0,img=null,last=null,paused=false,fc=0,fpsT=0,fps=0;
 function maxDepthM(){const v=+rangeEl.value;return v>=17?(last?last.max_m:17):v;}
@@ -378,7 +378,7 @@ static void udpSend(uint16_t port) {
 
 // ---------------- Arduino entry points ----------------
 void setup() {
-  Serial.setTxBufferSize(8192);
+  Serial.setTxBufferSize(4096);
   Serial.begin(SERIAL_BAUD);
   delay(300);
   Serial.println();
@@ -443,28 +443,20 @@ void loop() {
   const bool phoneOn = WiFi.softAPgetStationNum() > 0;
   if (phoneOn) {
     for (int i = 0; i < 4; i++) server.handleClient();
-    delay(1);
   }
 #endif
   ping();
   buildFrame();
   memcpy(usbTxFrame, &frame, FRAME_LEN);
   Serial.write(usbTxFrame, FRAME_LEN);
-  Serial.flush();
 #if WIFI_ENABLED
   if (phoneOn) {
     updatePhoneJson();
     udpSend(UDP_PORT_DESKTOP);
     udpSend(UDP_PORT_WEB);
-    for (int i = 0; i < 8; i++) server.handleClient();
-  } else {
-    server.handleClient();
   }
+  server.handleClient();
 #endif
-#if WIFI_ENABLED
-  delay(phoneOn ? 3 : 10);
-#else
   delay(10);
-#endif
 #endif
 }
