@@ -125,6 +125,8 @@ Opening the port resets the ESP32. Frames start about 2 s later, so a 5 s captur
    - **Gain** (echo contrast), **Range** (max depth zoom: 3–17 m), and **Pause**.
 4. Status line shows ping count, **measured µs/sample** (boot ADC calibration — often ~12.80 µs, not the Uno viewer’s 13.20 µs), and columns per second (~19 at full ping rate).
 
+The `/data` JSON is built in a **static buffer** after each ping (no per-request heap `String`), and the main loop **drains pending HTTP before capture** so the fast echogram poll (~19 Hz) does not starve the burst/ADC path.
+
 Reflash after firmware changes; hard-refresh the page if the UI looks like the old line trace.
 
 For the desktop viewer over Wi‑Fi: join `fishtvt` on the Mac, open `echo_interface.py`, set UDP port **5005**, and click **Connect UDP**. UDP is only sent while someone is connected to the Wi‑Fi.

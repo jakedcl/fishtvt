@@ -214,6 +214,36 @@ static float indexToMeters(uint16_t idx) { return idx * samplePeriodUs * 1e-6f *
 #if WIFI_ENABLED
 static WebServer server(80);
 static int udpSock = -1;
+static const int PHONE_TRACE_POINTS = 360;
+static char phoneDataJson[2400];
+
+static void updatePhoneJson() {
+  const int step = NUM_SAMPLES / PHONE_TRACE_POINTS;
+  char *p = phoneDataJson;
+  char *const end = phoneDataJson + sizeof(phoneDataJson);
+  int n = snprintf(p, (size_t)(end - p),
+                   "{\"depth_m\":%.3f,\"depth_index\":%u,\"ping\":%lu,\"us\":%.3f,\"n\":%d,\"blind\":%d,"
+                   "\"max_m\":%.2f,\"trace\":[",
+                   indexToMeters(depthIndex), (unsigned)depthIndex, (unsigned long)pingCount, samplePeriodUs,
+                   NUM_SAMPLES, BLINDZONE_SAMPLE_END, indexToMeters(NUM_SAMPLES));
+  if (n < 0) return;
+  p += n;
+  if (p >= end) return;
+  for (int pt = 0; pt < PHONE_TRACE_POINTS; pt++) {
+    uint8_t m = 0;
+    for (int i = pt * step; i < (pt + 1) * step; i++)
+      if (frame.samples[i] > m) m = frame.samples[i];
+    n = snprintf(p, (size_t)(end - p), pt ? ",%u" : "%u", m);
+    if (n < 0 || (size_t)n >= (size_t)(end - p)) return;
+    p += n;
+  }
+  snprintf(p, (size_t)(end - p), "]}");
+}
+
+// Serve pending HTTP before ADC capture so Wi-Fi TX/RX is less likely during ping().
+static void wifiDrainBeforePing() {
+  for (int i = 0; i < 8; i++) server.handleClient();
+}
 
 static const char PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -287,14 +317,15 @@ function draw(){
  const dy=Math.min(H-1,j.depth_m/zM*(H-1));
  g.strokeStyle='rgba(246,173,85,.95)';g.lineWidth=2;g.beginPath();g.moveTo(LW,dy);g.lineTo(LW+W,dy);g.stroke();
 }
+let inflight=false;
 async function tick(){
- if(!paused){try{
+ if(!paused&&!inflight){inflight=true;try{
   const r=await fetch('/data',{cache:'no-store'});const j=await r.json();
   document.getElementById('d').textContent=j.depth_m.toFixed(2)+' m';
   fc++;const now=performance.now();if(now-fpsT>999){fps=fc;fc=0;fpsT=now;}
   document.getElementById('s').textContent='ping '+j.ping+' · '+j.us.toFixed(2)+' µs/sample (measured) · '+fps+' col/s';
   pushColumn(j);
- }catch(e){document.getElementById('s').textContent='no data — check Wi‑Fi';}}
+ }catch(e){document.getElementById('s').textContent='no data — check Wi‑Fi';}finally{inflight=false;}}
  draw();setTimeout(tick,INTERVAL);
 }
 pauseEl.onclick=()=>{paused=!paused;pauseEl.classList.toggle('on',paused);pauseEl.textContent=paused?'Resume':'Pause';};
@@ -307,27 +338,8 @@ tick();
 static void handleRoot() { server.send_P(200, "text/html", PAGE); }
 
 static void handleData() {
-  const int POINTS = 360;
-  const int step = NUM_SAMPLES / POINTS;
-  String s;
-  s.reserve(2200);
-  s += "{\"depth_m\":"; s += String(indexToMeters(depthIndex), 3);
-  s += ",\"depth_index\":"; s += depthIndex;
-  s += ",\"ping\":"; s += pingCount;
-  s += ",\"us\":"; s += String(samplePeriodUs, 3);
-  s += ",\"n\":"; s += NUM_SAMPLES;
-  s += ",\"blind\":"; s += BLINDZONE_SAMPLE_END;
-  s += ",\"max_m\":"; s += String(indexToMeters(NUM_SAMPLES), 2);
-  s += ",\"trace\":[";
-  for (int p = 0; p < POINTS; p++) {
-    uint8_t m = 0;
-    for (int i = p * step; i < (p + 1) * step; i++) if (frame.samples[i] > m) m = frame.samples[i];
-    if (p) s += ',';
-    s += m;
-  }
-  s += "]}";
   server.sendHeader("Cache-Control", "no-store");
-  server.send(200, "application/json", s);
+  server.send(200, "application/json", phoneDataJson);
 }
 
 static void wifiSetup() {
@@ -338,6 +350,7 @@ static void wifiSetup() {
   server.on("/", handleRoot);
   server.on("/data", handleData);
   server.begin();
+  phoneDataJson[0] = '\0';
   udpSock = lwip_socket(AF_INET, SOCK_DGRAM, 0);
   int yes = 1;
   if (udpSock >= 0) lwip_setsockopt(udpSock, SOL_SOCKET, SO_BROADCAST, &yes, sizeof(yes));
@@ -417,8 +430,14 @@ void loop() {
     return;
   }
 
+#if WIFI_ENABLED
+  wifiDrainBeforePing();
+#endif
   ping();
   buildFrame();
+#if WIFI_ENABLED
+  updatePhoneJson();
+#endif
   Serial.write(reinterpret_cast<uint8_t *>(&frame), FRAME_LEN);
 #if WIFI_ENABLED
   if (WiFi.softAPgetStationNum() > 0) {
