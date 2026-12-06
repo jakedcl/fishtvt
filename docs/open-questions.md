@@ -16,7 +16,7 @@ Items the team still has to check or fill in. Nothing below was invented as an a
 
 ## Status the record cannot settle
 
-- Whether soldering of shield #1 has actually started. A 2026-10-30 shared journal note said soldering had begun; the 2026-11-18 checklist still had Phase 1 unchecked and said nothing was done yet.
+- Whether soldering of the main shield has actually started. A 2026-10-30 shared journal note said soldering had begun; the 2026-11-18 checklist still had Phase 1 unchecked and said nothing was done yet.
 - Whether flux, wick, 22 AWG wire, wire strippers, and flush cutters are already on hand.
 - Whether any battery, charging, or regulator parts were ordered after 2026-10-12. There is no later record of an order.
 - Which 12 V supply arrived (white B09J25Y4LW vs black B09J25NPPB), and whether the shipped unit matches the verified dad list rather than the older Google Doc search link.

@@ -63,7 +63,7 @@ Other parts on the board [repo BOM/netlist]:
 
 ---
 
-## 2. Phase A: solder and assemble shield #1 (for the Uno)
+## 2. Phase A: solder and assemble the main shield (for the Uno)
 
 **What goes where**
 1. **Uno stacking headers**: 1×10 on the D8–D13/GND/AREF/SDA/SCL row, 1×8 on D0–D7, 1×8 on the power row (uREF…VIN), 1×6 on A0–A5. Stacking (long-leg female) headers let you plug jumper wires into the top later for the ESP32.
@@ -165,7 +165,7 @@ Top of `echo_interface.py`: `NUM_SAMPLES = 1800`, `SAMPLE_TIME = 13.2e-6`, `SPEE
 
 ## 5. Phase D: ESP32-S3 port
 
-**Wiring (shield #2 on stacking headers → jumper wires → Hosyond ESP32-S3)**
+**Wiring (OpenEcho shield on stacking headers → jumper wires → Hosyond ESP32-S3)**
 
 | Shield pin | Signal | ESP32-S3 GPIO | Why this pin |
 |---|---|---|---|
@@ -380,7 +380,7 @@ All rows are [calc/est]. Measure real current with the AM33D in series (mA jack)
 - [ ] Measure and weigh the transducer; identify leads (braid/black = "GND")
 - [ ] Install `arduino-cli`, `uv`, Python 3.11; clone open_echo
 
-**Phase 1: assemble shield #1 (~1–2 evenings)**
+**Phase 1: assemble the main shield (~1–2 evenings)**
 - [ ] Practice joints, then stacking headers, J2 terminal, XT30 (if needed)
 - [ ] Caps: cFLT 200k + cINN 200k; J4 on VDRV–VIN
 - [ ] Multimeter short checks pass
@@ -394,7 +394,7 @@ All rows are [calc/est]. Measure real current with the AM33D in series (mA jack)
 - [ ] MT3608 measured unloaded → 12 V → XT30, J4 to XT30–VDRV
 - [ ] Step 15/18/20 V; tune BPF/gain/blind zone; lake or pool test with a laptop
 
-**Phase 4: ESP32-S3 wired port (shield #2)**
+**Phase 4: ESP32-S3 wired port**
 - [ ] Wiring per §5 (3.3 V into the shield "5V" pin)
 - [ ] SPI register read-back works (read 0x10 back = 0x1E)
 - [ ] Continuous ADC at 83.3 kHz + RMT burst + UDP frames into Neumi's app
