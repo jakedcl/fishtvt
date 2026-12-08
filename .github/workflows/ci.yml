@@ -13,3 +13,12 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
       - run: python -m py_compile app/*.py
+
+  esp32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v1
+      - run: arduino-cli core update-index
+      - run: arduino-cli core install esp32:esp32@4.0.0 || arduino-cli core install esp32:esp32@3.3.12
+      - run: arduino-cli compile --fqbn esp32:esp32:esp32s3 firmware/esp32/fishtvt_esp32
